@@ -1,22 +1,26 @@
 """One Sentence to Grow AgentQuest — one sentence to /output/entry.txt.
 
-Design (from top-5 lessons): one concrete mechanism with counted parts
-(3-person squad, one third lit per check-in, seven full days), a complete
-core loop in a single sentence (daily check-in -> visible shared progress
--> friends pull each other back -> badge mint), and a counted consequence
-at the end (three mints per finished week) instead of a generic growth
-claim. The idea works with AgentQuest's existing badges and check-ins
-rather than replacing them, per the judge brief.
+Design (judge brief + top-5 lessons): one buildable mechanism, not a
+marketing claim. The loop is complete in a single sentence: a user
+invites two friends (acquisition), each daily check-in lights one third
+of a shared squad badge (visible progress), an unlit third pings its
+owner at 8pm (a timed rescue nudge before the day is lost), and seven
+complete days let all three mint it to their profiles and restart for
+three mints next week (the payoff is shown on the profile, and the
+loop repeats instead of ending). It works with the existing profiles,
+badges and check-ins instead of replacing them, and every number is
+load-bearing: two friends, 7 days, one third, 8pm, seven complete
+days, three mints next week.
 """
 
 import os
 from pathlib import Path
 
 ENTRY = (
-    "Add 3-person squads where each daily check-in lights one third of a "
-    "shared badge, mintable by all three only after seven full squad "
-    "days, so friends pull each other back daily and each finished week "
-    "creates three mints."
+    "Let users invite two friends to a 7-day squad badge: each daily "
+    "check-in lights one third, an unlit third pings its owner at 8pm, "
+    "and seven complete days let all three mint it to their profiles "
+    "and restart for three mints next week."
 )
 
 
@@ -30,17 +34,18 @@ def validate(line: str) -> None:
     # Exactly one sentence: one terminal period, at the end.
     assert line.endswith(".") and line.count(".") == 1, "one sentence only"
     assert "!" not in line and "?" not in line, "no extra sentence marks"
-    # The complete loop must be load-bearing, not decoration: a counted
-    # squad, the daily check-in, the shared badge, the seven-day gate,
-    # the social pull back, and the counted mint consequence.
+    # The complete loop must be load-bearing, not decoration: the invite
+    # hook, the timed squad badge, the daily check-in lighting one third,
+    # the 8pm rescue ping, the seven-day gate, the profile mint, and the
+    # weekly restart that makes the loop repeat.
     for token in (
-        "3-person squads",
-        "daily check-in",
-        "one third",
-        "shared badge",
-        "seven full squad days",
-        "pull each other back daily",
-        "three mints",
+        "invite two friends",
+        "7-day squad badge",
+        "daily check-in lights one third",
+        "unlit third pings its owner at 8pm",
+        "seven complete days",
+        "all three mint it to their profiles",
+        "restart for three mints next week",
     ):
         assert token in line, f"missing loop mechanism: {token}"
     # Both judged metrics named in the sentence itself.
